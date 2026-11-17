@@ -41,7 +41,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-a],[
  if(a=="prev"||a=="next"){mes=new Date(mes.getFullYear(),mes.getMonth()+(a=="next"?1:-1),1);dibujar();return}
  if(a=="hoy"){mes=new Date(hoy.getFullYear(),hoy.getMonth(),1);selD=K(hoy);dibujar();return}
  if(a=="ver"){irDet=true;selD=D.k;const d=new Date(D.k+"T00:00:00");mes=new Date(d.getFullYear(),d.getMonth(),1);if(pgn()=="calendario")dibujar();else location.hash="#calendario";return}
- if(a=="login"){const r=await api("/api/login",{email:$("em").value.trim(),password:$("pw").value});if(!r.ok){$("er").textContent=r.status==401?"Email o contraseña incorrectos.":"No se pudo conectar. Probá de nuevo.";return}await panel();return}
+ if(a=="login"){const r=await api("/api/login",{email:$("em").value.trim(),password:$("pw").value});if(!r.ok){$("er").textContent=r.status==401?"Email o contraseña incorrectos.":r.status==503?"El panel todavía no tiene email y contraseña configurados en Cloudflare.":"No se pudo conectar. Probá de nuevo.";return}await panel();return}
  if(a=="salir"){await api("/api/logout",{});login();return}
  const ac=(o,t)=>guardar(api("/api/admin",o),t);
  if(a=="conf")return ac({accion:"confirmar",id:D.id},"Reserva confirmada.");
