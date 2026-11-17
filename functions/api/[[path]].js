@@ -37,7 +37,7 @@ export async function onRequest({request:req,env}){
  if(ruta=="login"&&m=="POST"){
   const b=await req.json().catch(()=>({}));
   const okE=igual(String(b.email||"").trim().toLowerCase(),String(env.ADMIN_EMAIL||"").trim().toLowerCase()),okP=igual(String(b.password||""),String(env.ADMIN_PASSWORD||""));
-  if(!env.ADMIN_PASSWORD||!env.SESSION_SECRET||!(okE&&okP)){await new Promise(r=>setTimeout(r,800));return J({error:"credenciales"},401)}
+  if(!env.ADMIN_EMAIL||!env.ADMIN_PASSWORD||!env.SESSION_SECRET)return J({error:"sin_configurar"},503); if(!(okE&&okP)){await new Promise(r=>setTimeout(r,800));return J({error:"credenciales"},401)}
   const exp=String(Date.now()+7*864e5);
   return J({ok:true},200,{"Set-Cookie":"sid="+exp+"."+await firmar(exp,env.SESSION_SECRET)+"; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=604800"})}
  if(ruta=="logout"&&m=="POST")return J({ok:true},200,{"Set-Cookie":"sid=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0"});
