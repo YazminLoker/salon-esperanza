@@ -20,6 +20,7 @@ async function liberar(env,desde,hasta){
  return r.meta.changes}
 export async function onRequest({request:req,env}){
  try{
+  if(new URL(req.url).pathname=="/api/diagnostico")return J({base_conectada:!!env.DB,hay_email:!!env.ADMIN_EMAIL,largo_email:String(env.ADMIN_EMAIL||"").length,hay_password:!!env.ADMIN_PASSWORD,largo_password:String(env.ADMIN_PASSWORD||"").length,hay_secreto:!!env.SESSION_SECRET});
  if(!env.DB)return J({error:"sin_base"},500);
  const ruta=new URL(req.url).pathname.replace(/^\/api\/?/,"").replace(/\/$/,""),m=req.method,hoy=hoyAR(env);
  if(ruta=="disponibilidad"&&m=="GET"){
