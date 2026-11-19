@@ -401,6 +401,7 @@ td{padding:14px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}td 
 
 }
 
+
 /* =========================================
    PANEL ADMIN — MENÚ HAMBURGUESA MOBILE
 ========================================= */
@@ -430,33 +431,49 @@ td{padding:14px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}td 
     min-height: 82px;
   }
 
+  /* Logo centrado */
   .side .brand {
-    flex: 1;
-    min-width: 0;
-    padding: 0;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
     justify-content: center;
     width: auto;
     max-width: calc(100% - 130px);
+    padding: 0;
+    min-width: 0;
   }
 
+  .side .brand .lg {
+    height: 54px;
+  }
+
+  .side .brand .lg img {
+    height: 54px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  /* Botón hamburguesa */
   .menu-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     flex-shrink: 0;
+    margin-left: auto;
+    position: relative;
+    z-index: 2;
     border: 1px solid rgba(255,255,255,.2);
     border-radius: 10px;
     background: transparent;
     color: #fff;
-    font-size: 25px;
+    font-size: 27px;
     cursor: pointer;
   }
 
+  /* Elementos ocultos inicialmente */
   .side .sec,
   .side .promo {
     display: none;
@@ -469,8 +486,22 @@ td{padding:14px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}td 
     margin: 0;
   }
 
+  .side .usr {
+    display: none;
+    width: 100%;
+    flex: 0 0 100%;
+    margin: 4px 0 0;
+    padding: 10px 0 0;
+    border-top: 1px solid rgba(255,255,255,.15);
+  }
+
+  /* Menú abierto */
   .side.menu-abierto {
     align-items: flex-start;
+  }
+
+  .side.menu-abierto .brand {
+    display: none;
   }
 
   .side.menu-abierto .menu-toggle {
@@ -479,26 +510,20 @@ td{padding:14px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}td 
   }
 
   .side.menu-abierto .nv {
+    display: flex;
     flex: 0 0 100%;
   }
 
-  .side .usr {
-  display: none;
-  width: 100%;
-  margin: 4px 0 0;
-  padding: 10px 0 0;
-  border-top: 1px solid rgba(255,255,255,.15);
-  flex: 0 0 100%;
-}
-
-.side.menu-abierto .usr {
-  display: flex;
-}
+  .side.menu-abierto .usr {
+    display: flex;
+  }
 
   .main {
     width: 100%;
     min-width: 0;
   }
+}
+
 
    .side .menu-toggle {
     width: 48px;
