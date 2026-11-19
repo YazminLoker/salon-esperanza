@@ -117,29 +117,33 @@ td{padding:14px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}td 
 
 .brand2 b,.brand2 small{display:none}
 
-/* Indicador de selección de turnos */
+/* Círculo de selección de turnos */
 .tn-check {
   width: 22px;
   height: 22px;
   min-width: 22px;
   border: 2px solid #cfc5d8;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  font-weight: 800;
-  color: #fff;
   background: #fff;
-  transition: all .2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
 .tn.sel .tn-check {
   background: var(--p);
   border-color: var(--p);
-  color: #fff;
 }
-.brand b{display:none}
 
-.brand2 .lg img{height:64px}
-.brand .lg img{height:44px}
-@media (max-width:600px){.brand2 .lg img{height:48px}}
+/* Tilde dibujado con CSS */
+.tn.sel .tn-check::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 2px;
+}
