@@ -34,9 +34,17 @@ function pBlq(){const m=K(hoy);return '<p class="mut">Para vacaciones, refaccion
 function dibujar(){
  const pg=pgn(),pgs={calendario:pCal,reservas:pRes,turnos:pTur,bloqueos:pBlq},ic={calendario:"📅",reservas:"📋",turnos:"🕒",bloqueos:"🔒"};
  const f=new Date().toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- $("app").innerHTML='<div class="shell"><aside class="side"><div class="brand"><span class="lg">'+logoHTML()+"</span><b>"+esc(S.nombre)+'</b></div><div class="sec">Espacio de gestión</div>'+PG.map(p=>'<a class="nv'+(pg==p?" on":"")+'" href="#'+p+'"><span>'+ic[p]+"</span>"+TIT[p]+"</a>").join("")+'<div class="promo"><b>Tu salón, a un clic</b><p>Compartí el enlace para recibir nuevas reservas.</p><a href="index.html" target="_blank">Ver página del cliente ↗</a></div><div class="usr"><div><b>Administración</b><small>Sesión iniciada</small></div><button class="lk" data-a="salir">Salir</button></div></aside><main class="main"><div class="bar"><span class="mut">Mi salón / <b style="color:var(--tx)">'+TIT[pg]+'</b></span><span class="mut">'+cap(f)+'</span></div><div class="cnt">'+(aviso?'<p class="aviso" role="status">'+esc(aviso)+"</p>":"")+pgs[pg]()+"</div></main></div>";if(irDet){irDet=false;const e=document.querySelector(".det");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})}}
+ $("app").innerHTML='<div class="shell"><aside class="side"><div class="brand"><span class="lg">'+logoHTML()+"</span><b>"+esc(S.nombre)+'</b></div><button class="menu-toggle" type="button" data-a="menu" aria-label="Abrir menú" aria-expanded="false">☰</button><div class="sec">Espacio de gestión</div>'+PG.map(p=>'<a class="nv'+(pg==p?" on":"")+'" href="#'+p+'"><span>'+ic[p]+"</span>"+TIT[p]+"</a>").join("")+'<div class="promo"><b>Tu salón, a un clic</b><p>Compartí el enlace para recibir nuevas reservas.</p><a href="index.html" target="_blank">Ver página del cliente ↗</a></div><div class="usr"><div><b>Administración</b><small>Sesión iniciada</small></div><button class="lk" data-a="salir">Salir</button></div></aside><main class="main"><div class="bar"><span class="mut">Mi salón / <b style="color:var(--tx)">'+TIT[pg]+'</b></span><span class="mut">'+cap(f)+'</span></div><div class="cnt">'+(aviso?'<p class="aviso" role="status">'+esc(aviso)+"</p>":"")+pgs[pg]()+"</div></main></div>";if(irDet){irDet=false;const e=document.querySelector(".det");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})}}
 window.addEventListener("hashchange",()=>{if(logged){aviso="";dibujar()}});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-a],[data-d]");if(!b)return;const a=b.dataset.a,D=b.dataset;aviso="";
+ if(a=="menu"){
+  const side=b.closest(".side");
+  const abierto=side.classList.toggle("menu-abierto");
+  b.textContent=abierto?"✕":"☰";
+  b.setAttribute("aria-expanded",String(abierto));
+  b.setAttribute("aria-label",abierto?"Cerrar menú":"Abrir menú");
+  return;
+}
  if(D.d){selD=D.d;dibujar();return}
  if(a=="prev"||a=="next"){mes=new Date(mes.getFullYear(),mes.getMonth()+(a=="next"?1:-1),1);dibujar();return}
  if(a=="hoy"){mes=new Date(hoy.getFullYear(),hoy.getMonth(),1);selD=K(hoy);dibujar();return}
