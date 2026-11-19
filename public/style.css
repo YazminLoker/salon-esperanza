@@ -116,6 +116,28 @@ td{padding:14px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}td 
 @media (max-width:600px){.brand2 .lg{height:48px;font-size:36px}}
 
 .brand2 b,.brand2 small{display:none}
+
+/* Indicador de selección de turnos */
+.tn-check {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 2px solid #cfc5d8;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  background: #fff;
+  transition: all .2s ease;
+}
+
+.tn.sel .tn-check {
+  background: var(--p);
+  border-color: var(--p);
+  color: #fff;
+}
 .brand b{display:none}
 
 .brand2 .lg img{height:64px}
