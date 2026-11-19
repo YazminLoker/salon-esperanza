@@ -117,6 +117,12 @@ td{padding:14px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}td 
 
 .brand2 b,.brand2 small{display:none}
 
+.brand b{display:none}
+
+.brand2 .lg img{height:64px}
+.brand .lg img{height:44px}
+@media (max-width:600px){.brand2 .lg img{height:48px}}
+
 /* Círculo de selección de turnos */
 .tn-check {
   width: 22px;
