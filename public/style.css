@@ -125,29 +125,31 @@ td{padding:14px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}td 
 
 /* Selector de turnos */
 .tn .tn-check {
-  width: 22px !important;
-  height: 22px !important;
-  min-width: 22px !important;
-  flex: 0 0 22px !important;
-  border: 2px solid #cfc5d8 !important;
-  border-radius: 50% !important;
-  background: #fff !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  color: transparent !important;
-  font-size: 15px !important;
-  font-weight: 900 !important;
-  line-height: 1 !important;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  flex: 0 0 22px;
+  border: 2px solid #cfc5d8;
+  border-radius: 50%;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
 .tn.sel .tn-check {
-  background: #8e44ad !important;
-  border-color: #8e44ad !important;
-  color: #fff !important;
+  background-color: var(--p);
+  border-color: var(--p);
 }
 
-.tn.sel .tn-check::before {
-  content: "✓";
-  color: #fff;
+.tn.sel .tn-check::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 2px;
 }
